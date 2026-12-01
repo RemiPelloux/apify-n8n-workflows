@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient></defs>
+<rect width="1200" height="520" rx="24" fill="url(#bg)"/>
+<text x="48" y="78" font-family="Inter,DejaVu Sans,sans-serif" font-size="38" font-weight="700" fill="#fff">Google Maps Scraper</text>
+<text x="48" y="118" font-family="Inter,DejaVu Sans,sans-serif" font-size="21" fill="#CBD5E1">Search + city → local businesses with phone, website, email and socials</text>
+<rect x="32" y="148" width="1136" height="340" rx="16" fill="#fff"/>
+<rect x="32" y="148" width="1136" height="52" rx="16" fill="#F1F5F9"/><rect x="32" y="184" width="1136" height="16" fill="#F1F5F9"/>
+<text x="48" y="181" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#334155">Business</text>
+<text x="288" y="181" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#334155">Category</text>
+<text x="478" y="181" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#334155">Rating</text>
+<text x="618" y="181" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#334155">Phone</text>
+<text x="778" y="181" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#334155">Email</text>
+<text x="998" y="181" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#334155">Website</text>
+<text x="48" y="232" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Brickyard Craft Kitchen</text>
+<text x="288" y="232" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">Bar · Gastropub</text>
+<text x="478" y="232" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#B45309">4.7 ★ (1,242)</text>
+<text x="618" y="232" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">(646) 449-•• ••</text>
+<text x="778" y="232" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#059669">brickya•••@gmail.com</text>
+<text x="998" y="232" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">brickyardbarnyc.com</text>
+<line x1="48" y1="248" x2="1152" y2="248" stroke="#E2E8F0"/>
+<text x="48" y="280" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Borgo</text>
+<text x="288" y="280" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">Italian restaurant</text>
+<text x="478" y="280" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#B45309">4.5 ★ (338)</text>
+<text x="618" y="280" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">(646) 360-•• ••</text>
+<text x="778" y="280" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#059669">hel•••@borgonyc.com</text>
+<text x="998" y="280" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">borgonyc.com</text>
+<line x1="48" y1="296" x2="1152" y2="296" stroke="#E2E8F0"/>
+<text x="48" y="328" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Balthazar</text>
+<text x="288" y="328" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">French restaurant</text>
+<text x="478" y="328" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#B45309">4.4 ★ (8,095)</text>
+<text x="618" y="328" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">(212) 965-•• ••</text>
+<text x="778" y="328" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">—</text>
+<text x="998" y="328" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">balthazarny.com</text>
+<line x1="48" y1="344" x2="1152" y2="344" stroke="#E2E8F0"/>
+<text x="48" y="376" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Dim Sum Palace</text>
+<text x="288" y="376" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">Chinese restaurant</text>
+<text x="478" y="376" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#B45309">4.6 ★ (1,273)</text>
+<text x="618" y="376" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">(212) 901-•• ••</text>
+<text x="778" y="376" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">—</text>
+<text x="998" y="376" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">dimsumpalace.com</text>
+<line x1="48" y1="392" x2="1152" y2="392" stroke="#E2E8F0"/>
+<text x="48" y="424" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Omar's</text>
+<text x="288" y="424" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">Mediterranean</text>
+<text x="478" y="424" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#B45309">4.8 ★ (675)</text>
+<text x="618" y="424" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">(646) 666-•• ••</text>
+<text x="778" y="424" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">—</text>
+<text x="998" y="424" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">omars.nyc</text>
+<line x1="48" y1="440" x2="1152" y2="440" stroke="#E2E8F0"/>
+<text x="48" y="472" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">1803 NYC</text>
+<text x="288" y="472" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">Cajun restaurant</text>
+<text x="478" y="472" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#B45309">4.5 ★ (2,160)</text>
+<text x="618" y="472" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">(212) 267-•• ••</text>
+<text x="778" y="472" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="600" fill="#0F172A">—</text>
+<text x="998" y="472" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#0F172A">1803nyc.com</text>
+<line x1="48" y1="488" x2="1152" y2="488" stroke="#E2E8F0"/>
+</svg>
