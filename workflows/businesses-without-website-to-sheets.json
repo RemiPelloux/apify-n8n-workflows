@@ -1,0 +1,136 @@
+{
+  "name": "Businesses without a website to Google Sheets (weekly)",
+  "nodes": [
+    {
+      "id": "59f91910-4538-4fab-a4c1-3cf74fb41d4d",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e4c872c0-1649-4b2d-b0b5-c2b72c2240ee",
+      "name": "No-website leads (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rp_openpro.ai~google-maps-no-website-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchStringsArray\": [\n    \"hairdresser\",\n    \"plumber\"\n  ],\n  \"locationQuery\": \"Lyon, France\",\n  \"maxLeadsPerSearch\": 50\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify API token (Authorization: Bearer …)"
+        }
+      }
+    },
+    {
+      "id": "1f5b49ad-8f25-48d2-b73f-935d292275b7",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "id": "a4f0adfd-a9bb-4349-a268-44592f583c2e",
+      "name": "How to use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ],
+      "parameters": {
+        "content": "## Businesses without a website → Google Sheets\nFor web designers and local SEO agencies.\n1. Create an **HTTP Header Auth** credential: `Authorization` = `Bearer YOUR_APIFY_TOKEN`.\n2. Set trades and city in **No-website leads (Apify)**.\n3. Pick your spreadsheet.\nEach row: business, phone, address, gap (no website / social-only / booking-only). Actor: apify.com/rp_openpro.ai/google-maps-no-website-leads",
+        "width": 520,
+        "height": 240
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "No-website leads (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No-website leads (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

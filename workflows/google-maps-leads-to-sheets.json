@@ -1,0 +1,136 @@
+{
+  "name": "Google Maps leads to Google Sheets (weekly)",
+  "nodes": [
+    {
+      "id": "5be7b05d-4b7a-4e3a-b032-97bad4490ae1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "86f34c8a-5c26-484e-bf72-e97ee72c60f2",
+      "name": "Google Maps leads (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rp_openpro.ai~google-maps-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchStringsArray\": [\n    \"plumber\"\n  ],\n  \"locationQuery\": \"Lyon, France\",\n  \"maxCrawledPlacesPerSearch\": 50\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify API token (Authorization: Bearer …)"
+        }
+      }
+    },
+    {
+      "id": "cf807729-1522-4cfa-baf3-a8a7d6f6dba9",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "id": "beb9f5a5-50f2-40a6-b793-58aee9f15c47",
+      "name": "How to use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ],
+      "parameters": {
+        "content": "## Google Maps leads → Google Sheets\n1. Create an **HTTP Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (apify.com → Settings → API & Integrations).\n2. Change the keyword and city in **Google Maps leads**.\n3. Pick your spreadsheet in **Append to Google Sheets**.\nEach row: name, phone, website, email, socials, address, rating. Actor: apify.com/rp_openpro.ai/google-maps-scraper",
+        "width": 520,
+        "height": 240
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Google Maps leads (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Maps leads (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,136 @@
+{
+  "name": "YouTube creator emails to Google Sheets (weekly)",
+  "nodes": [
+    {
+      "id": "4700258c-94c9-472e-9dc3-3a31967c12ff",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a78ba048-70d2-4e80-a7bf-46948ff452f3",
+      "name": "YouTube creators (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rp_openpro.ai~youtube-channel-email-finder/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": [\n    \"home workout\",\n    \"yoga for beginners\"\n  ],\n  \"maxChannelsPerKeyword\": 50,\n  \"minSubscribers\": 5000,\n  \"maxSubscribers\": 200000\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify API token (Authorization: Bearer …)"
+        }
+      }
+    },
+    {
+      "id": "6f9619e9-0275-4206-8f99-b73dda91f7e9",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "id": "b5dfc373-c63a-4113-a249-48fa55fbe3f7",
+      "name": "How to use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ],
+      "parameters": {
+        "content": "## YouTube creator emails → Google Sheets\n1. Create an **HTTP Header Auth** credential: `Authorization` = `Bearer YOUR_APIFY_TOKEN`.\n2. Set your niche keywords and subscriber range in **YouTube creators (Apify)**.\n3. Pick your spreadsheet in **Append to Google Sheets**.\nEach row: channel, email, subscribers, country, Instagram/TikTok links. Actor: apify.com/rp_openpro.ai/youtube-channel-email-finder",
+        "width": 520,
+        "height": 240
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "YouTube creators (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube creators (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

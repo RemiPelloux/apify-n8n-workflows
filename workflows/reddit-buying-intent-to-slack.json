@@ -1,0 +1,167 @@
+{
+  "name": "Reddit buying-intent alerts to Slack (hourly)",
+  "nodes": [
+    {
+      "id": "3d521356-34b1-4088-969c-4f363e2db91e",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2ef42f03-21ff-4937-bc4d-756debe8f0ba",
+      "name": "New Reddit posts (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rp_openpro.ai~reddit-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searches\": [\n    \"\\\"looking for a CRM\\\"\",\n    \"\\\"alternative to HubSpot\\\"\"\n  ],\n  \"sort\": \"new\",\n  \"maxPostsPerSource\": 50,\n  \"postedWithinDays\": 1,\n  \"onlyNew\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify API token (Authorization: Bearer …)"
+        }
+      }
+    },
+    {
+      "id": "f7e1a05c-0f70-42c3-a4b9-18eba174cf06",
+      "name": "Posts only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "2d25a5e4-2c7e-4491-9b60-14a0f2065571",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "post",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "id": "fe0f3019-e1a9-4e10-8200-4e779d4624be",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "text": "=New on r/{{ $json.subreddit }}: *{{ $json.title }}*\n{{ $json.url }}",
+        "otherOptions": {}
+      },
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "id": "bd2d2996-b423-4f90-b061-88aad33b9da4",
+      "name": "How to use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ],
+      "parameters": {
+        "content": "## Reddit buying-intent alerts → Slack\n1. Create an **HTTP Header Auth** credential: `Authorization` = `Bearer YOUR_APIFY_TOKEN`.\n2. Put your own phrases in **New Reddit posts** (quotes = exact phrase). **onlyNew** makes each run return only posts you haven't seen.\n3. Pick a channel in **Post to Slack**.\nActor: apify.com/rp_openpro.ai/reddit-scraper",
+        "width": 520,
+        "height": 240
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "New Reddit posts (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Reddit posts (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Posts only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Posts only": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

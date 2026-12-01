@@ -1,0 +1,123 @@
+{
+  "name": "New public tenders by email (daily)",
+  "nodes": [
+    {
+      "id": "1ea07f04-8584-4538-a3ec-5ba8ad5aebbf",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0947c0a3-78fd-4d8f-90cb-43c1c951f6ff",
+      "name": "New public tenders (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rp_openpro.ai~public-tenders-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": [\n    \"website\",\n    \"digital marketing\"\n  ],\n  \"publishedWithinDays\": 1,\n  \"onlyNew\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify API token (Authorization: Bearer …)"
+        }
+      }
+    },
+    {
+      "id": "d38558ca-f2c9-4b56-991e-f5554347cd0d",
+      "name": "Email me",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "parameters": {
+        "fromEmail": "",
+        "toEmail": "",
+        "subject": "=Tender: {{ $json.title }}",
+        "emailFormat": "text",
+        "text": "={{ $json.buyerName }} ({{ $json.buyerCountry }}) — deadline {{ $json.deadlineAt }}\n{{ $json.url }}",
+        "options": {}
+      },
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "id": "2aac1792-2b22-47d1-8b64-5097859bc600",
+      "name": "How to use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ],
+      "parameters": {
+        "content": "## New public tenders → email\n1. Create an **HTTP Header Auth** credential: `Authorization` = `Bearer YOUR_APIFY_TOKEN`.\n2. Set your keywords in **New public tenders** (SAM.gov, EU TED, UK Find a Tender, BOAMP). **onlyNew** sends each notice once.\n3. Fill in sender, recipient and SMTP credential in **Email me**.\nActor: apify.com/rp_openpro.ai/public-tenders-scraper",
+        "width": 520,
+        "height": 240
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "New public tenders (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New public tenders (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Email me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
